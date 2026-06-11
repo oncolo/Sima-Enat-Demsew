@@ -5,8 +5,8 @@ import { ArrowDown } from "lucide-react";
 const BG_IMAGES = [
   "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1800&q=80", // courtroom
   "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1800&q=80", // law books
-  "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1800&q=80", // desk signing
-  "https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=1800&q=80", // scales of justice
+  "https://images.pexels.com/photos/4427622/pexels-photo-4427622.jpeg?auto=compress&cs=tinysrgb&w=1800", // Gavel
+  "https://images.pexels.com/photos/5668774/pexels-photo-5668774.jpeg?auto=compress&cs=tinysrgb&w=1800", // Lawyer and client
 ];
 
 const STATS = [
@@ -98,7 +98,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section 
+    <section
       onMouseMove={handleMouseMove}
       style={{
         minHeight: "100vh",
@@ -114,7 +114,7 @@ export default function Hero() {
       }}
     >
       {/* 3D Background Container */}
-      <div 
+      <div
         ref={bg3dRef}
         style={{
           position: "absolute",
@@ -172,7 +172,7 @@ export default function Hero() {
       }} />
 
       {/* Vertical gold rule */}
-      <div style={{
+      <div className="vertical-rule" style={{
         position: "absolute",
         left: "calc(50% - 600px + 2rem)",
         top: 0,
@@ -209,12 +209,10 @@ export default function Hero() {
         ))}
       </div>
 
-      <div style={{
+      <div className="hero-content" style={{
         maxWidth: 1200,
         margin: "0 auto",
         width: "100%",
-        paddingTop: "5rem",
-        paddingBottom: "4rem",
         position: "relative",
         zIndex: 1,
       }}>
@@ -333,11 +331,7 @@ export default function Hero() {
         </div>
 
         {/* Stats row with animated counters */}
-        <div style={{
-          display: "flex",
-          gap: "3rem",
-          marginTop: "5rem",
-          flexWrap: "wrap",
+        <div className="stats-row" style={{
           opacity: 0,
           animation: "fadeUp 0.9s ease 0.85s forwards",
         }}>
@@ -370,6 +364,38 @@ export default function Hero() {
       </a>
 
       <style>{`
+        .vertical-rule {
+          display: block;
+        }
+        @media (max-width: 1200px) {
+          .vertical-rule {
+            display: none !important;
+          }
+        }
+        .hero-content {
+          padding-top: 5rem;
+          padding-bottom: 4rem;
+        }
+        @media (max-width: 768px) {
+          .hero-content {
+            padding-top: 3rem;
+            padding-bottom: 2.5rem;
+          }
+        }
+        .stats-row {
+          display: flex;
+          gap: 3rem;
+          margin-top: 5rem;
+          flex-wrap: wrap;
+        }
+        @media (max-width: 640px) {
+          .stats-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+          }
+        }
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(24px); }
           to { opacity: 1; transform: translateY(0); }

@@ -117,7 +117,7 @@ export default function Process() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="process" style={{ padding: "8rem 2rem", position: "relative", overflow: "hidden" }}>
+    <section id="process" className="process-section" style={{ position: "relative", overflow: "hidden" }}>
 
       {/* Law/justice background */}
       <div style={{
@@ -176,7 +176,7 @@ export default function Process() {
           </div>
 
           {/* Right: detail panel */}
-          <div style={{ position: "sticky", top: "6rem" }}>
+          <div className="process-detail-panel" style={{ position: "sticky", top: "6rem" }}>
             <div key={active} style={{
               background: "linear-gradient(145deg, rgba(160,114,10,0.12) 0%, rgba(6,4,2,0.9) 100%)",
               border: "1px solid rgba(212,168,67,0.2)",
@@ -284,8 +284,15 @@ export default function Process() {
       </div>
 
       <style>{`
+        .process-section {
+          padding: 8rem 2rem;
+        }
         @media (max-width: 768px) {
+          .process-section {
+            padding: 4rem 1.25rem;
+          }
           .process-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+          .process-detail-panel { display: none !important; }
         }
       `}</style>
     </section>

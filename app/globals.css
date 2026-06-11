@@ -8,16 +8,16 @@
   --deep: #0D1117;
   --gold: #A0720A;
   --gold-light: #C4912E;
-  --gold-muted: rgba(160,114,10,0.1);
+  --gold-muted: rgba(160, 114, 10, 0.1);
   --slate: #3D3A36;
   --card-bg: #FFFFFF;
   --surface: #F2EFE9;
-  --border: rgba(160,114,10,0.2);
-  --text-muted: rgba(15,14,12,0.55);
-  --shadow: 0 4px 32px rgba(0,0,0,0.08);
-  --icon-bg: rgba(160,114,10,0.08);
-  --icon-border: rgba(160,114,10,0.2);
-  --nav-text: rgba(15,14,12,0.7);
+  --border: rgba(160, 114, 10, 0.2);
+  --text-muted: rgba(15, 14, 12, 0.55);
+  --shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
+  --icon-bg: rgba(160, 114, 10, 0.08);
+  --icon-border: rgba(160, 114, 10, 0.2);
+  --nav-text: rgba(15, 14, 12, 0.7);
   --nav-text-hover: #0F0E0C;
 }
 
@@ -28,22 +28,28 @@
   --deep: #060A0F;
   --gold: #D4A843;
   --gold-light: #E8C97A;
-  --gold-muted: rgba(212,168,67,0.12);
+  --gold-muted: rgba(212, 168, 67, 0.12);
   --slate: #C8C4BE;
   --card-bg: #111820;
   --surface: #161D26;
-  --border: rgba(212,168,67,0.18);
-  --text-muted: rgba(240,237,232,0.75);
-  --shadow: 0 4px 32px rgba(0,0,0,0.4);
-  --icon-bg: rgba(212,168,67,0.1);
-  --icon-border: rgba(212,168,67,0.2);
-  --nav-text: rgba(255,255,255,0.75);
+  --border: rgba(212, 168, 67, 0.18);
+  --text-muted: rgba(240, 237, 232, 0.75);
+  --shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+  --icon-bg: rgba(212, 168, 67, 0.1);
+  --icon-border: rgba(212, 168, 67, 0.2);
+  --nav-text: rgba(255, 255, 255, 0.75);
   --nav-text-hover: #ffffff;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--ivory);
@@ -59,56 +65,105 @@ body {
 .reveal {
   opacity: 0;
   transform: translateY(32px);
-  transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1), transform 0.75s cubic-bezier(0.4,0,0.2,1);
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
+
 .reveal-left {
   opacity: 0;
   transform: translateX(-40px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
+
 .reveal-left.visible {
   opacity: 1;
   transform: translateX(0);
 }
+
 .reveal-right {
   opacity: 0;
   transform: translateX(40px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
+
 .reveal-right.visible {
   opacity: 1;
   transform: translateX(0);
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 @keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50%       { transform: translateX(-50%) translateY(9px); }
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(9px);
+  }
 }
+
 @keyframes bgFadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
+
 @keyframes bg3D {
-  0% { transform: scale(1.05) rotateX(1.5deg) rotateY(-1.5deg) translateZ(-20px); }
-  100% { transform: scale(1.1) rotateX(-1.5deg) rotateY(1.5deg) translateZ(10px); }
+  0% {
+    transform: scale(1.05) rotateX(1.5deg) rotateY(-1.5deg) translateZ(-20px);
+  }
+
+  100% {
+    transform: scale(1.1) rotateX(-1.5deg) rotateY(1.5deg) translateZ(10px);
+  }
 }
+
 @keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

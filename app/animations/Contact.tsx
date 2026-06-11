@@ -148,7 +148,7 @@ export default function Contact() {
         backgroundSize: "60px 60px",
       }} />
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "7rem 2rem" }}>
+      <div className="contact-container" style={{ maxWidth: 1100, margin: "0 auto" }}>
 
         {/* Header */}
         <div ref={headRef} className="reveal" style={{ textAlign: "center", marginBottom: "5rem" }}>
@@ -266,11 +266,10 @@ export default function Contact() {
 
           {/* Right: form glass card */}
           <div ref={rightRef} className="reveal-right">
-            <div style={{
+            <div className="contact-form-card" style={{
               background: "var(--card-bg)",
               border: "1px solid var(--border)",
               borderRadius: 20,
-              padding: "2.5rem",
             }}>
               {sent ? (
                 <div style={{ textAlign: "center", padding: "3rem 1rem", animation: "scaleIn 0.5s cubic-bezier(0.34,1.56,0.64,1)" }}>
@@ -373,7 +372,13 @@ export default function Contact() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
+        .contact-container {
+          padding: 7rem 2rem;
+        }
+        .contact-form-card {
+          padding: 2.5rem;
+        }
         @keyframes scaleIn {
           from { opacity: 0; transform: scale(0.85); }
           to   { opacity: 1; transform: scale(1); }
@@ -382,10 +387,16 @@ export default function Contact() {
           to { transform: rotate(360deg); }
         }
         @media (max-width: 768px) {
+          .contact-container {
+            padding: 4rem 1.25rem;
+          }
+          .contact-form-card {
+            padding: 1.5rem;
+          }
           .contact-grid { grid-template-columns: 1fr !important; }
           .form-row { grid-template-columns: 1fr !important; }
         }
-      `}</style>
+      `}} />
     </section>
   );
 }

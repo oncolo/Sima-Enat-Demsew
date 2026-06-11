@@ -50,7 +50,8 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      style={{ background: "var(--ivory)", padding: "8rem 2rem", position: "relative", overflow: "hidden" }}
+      className="about-section"
+      style={{ background: "var(--ivory)", position: "relative", overflow: "hidden" }}
     >
       {/* Parallax background layer */}
       <div ref={bgRef} style={{
@@ -113,13 +114,7 @@ export default function About() {
         <div ref={leftRef} className="reveal-left" style={{ position: "relative" }}>
 
           {/* Photo card */}
-          <div style={{
-            position: "relative",
-            maxWidth: 420,
-            borderRadius: 4,
-            overflow: "hidden",
-            boxShadow: "0 32px 80px rgba(0,0,0,0.18)",
-          }}>
+          <div className="about-photo-card">
             {/* Actual photo */}
             <img
               src="/sima.png"
@@ -233,12 +228,28 @@ export default function About() {
       </div>
 
       <style>{`
+        .about-section {
+          padding: 8rem 2rem;
+        }
+        .about-photo-card {
+          position: relative;
+          max-width: 420px;
+          border-radius: 4px;
+          overflow: hidden;
+          box-shadow: 0 32px 80px rgba(0,0,0,0.18);
+        }
         @keyframes spin {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
         @media (max-width: 768px) {
+          .about-section {
+            padding: 4rem 1.25rem;
+          }
           .about-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+          .about-photo-card {
+            margin: 0 auto;
+          }
         }
       `}</style>
     </section>

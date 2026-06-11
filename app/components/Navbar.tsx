@@ -38,10 +38,7 @@ export default function Navbar() {
       backdropFilter: scrolled ? "blur(16px)" : "none",
       boxShadow: scrolled ? "var(--shadow)" : "none",
     }}>
-      <div style={{
-        maxWidth: 1200, margin: "0 auto", padding: "0 2rem",
-        height: 72, display: "flex", alignItems: "center", justifyContent: "space-between",
-      }}>
+      <div className="nav-container">
         {/* Logo */}
         <a href="#" className="nav-3d-click" style={{
           display: "flex", alignItems: "center", gap: "0.75rem",
@@ -51,14 +48,10 @@ export default function Navbar() {
           <img 
             src="/image.png" 
             alt="Sima Enat Demsew Logo" 
-            style={{ height: 60, width: "auto", objectFit: "contain" }} 
+            className="logo-image"
           />
-          <span style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "1.6rem", fontWeight: 600,
+          <span className="logo-text" style={{
             color: scrolled ? "var(--ink)" : "#ffffff",
-            letterSpacing: "0.02em",
-            transition: "color 0.4s ease",
           }}>
             Sima Enat Demsew<span style={{ color: "var(--gold)", marginLeft: 2 }}>.</span>
           </span>
@@ -149,7 +142,30 @@ export default function Navbar() {
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
+        .nav-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          height: 72px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          transition: padding 0.3s;
+        }
+        .logo-image {
+          height: 60px;
+          width: auto;
+          object-fit: contain;
+          transition: height 0.3s;
+        }
+        .logo-text {
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 1.6rem;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          transition: color 0.4s ease, font-size 0.3s;
+        }
         .nav-3d-click {
           display: inline-block;
           transform-style: preserve-3d;
@@ -162,7 +178,18 @@ export default function Navbar() {
           .mobile-nav-btn { display: block !important; }
           .mobile-theme-btn { display: flex !important; }
         }
-      `}</style>
+        @media (max-width: 480px) {
+          .nav-container {
+            padding: 0 1.25rem;
+          }
+          .logo-image {
+            height: 48px;
+          }
+          .logo-text {
+            font-size: 1.25rem;
+          }
+        }
+      `}} />
     </nav>
   );
 }

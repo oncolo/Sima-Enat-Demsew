@@ -170,7 +170,7 @@ export default function Testimonials() {
   const t = testimonials[active];
 
   return (
-    <section id="testimonials" style={{ padding: "8rem 2rem", position: "relative", overflow: "hidden" }}>
+    <section id="testimonials" className="testimonials-section" style={{ position: "relative", overflow: "hidden" }}>
 
       {/* Women empowerment / mission background */}
       <div style={{
@@ -239,9 +239,8 @@ export default function Testimonials() {
         </div>
 
         {/* Featured quote bar */}
-        <div key={active} style={{
+        <div key={active} className="featured-quote-bar" style={{
           marginTop: "2.5rem",
-          padding: "2rem 2.5rem",
           background: "linear-gradient(135deg, rgba(160,114,10,0.15) 0%, rgba(100,70,5,0.2) 100%)",
           border: "1px solid rgba(212,168,67,0.25)",
           borderRadius: 2,
@@ -277,12 +276,25 @@ export default function Testimonials() {
       </div>
 
       <style>{`
+        .testimonials-section {
+          padding: 8rem 2rem;
+        }
+        .featured-quote-bar {
+          padding: 2rem 2.5rem;
+        }
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(10px); }
           to   { opacity: 1; transform: translateY(0); }
         }
         @media (max-width: 768px) {
+          .testimonials-section {
+            padding: 4rem 1.25rem;
+          }
           .testimonials-grid { grid-template-columns: 1fr !important; }
+          .featured-quote-bar {
+            padding: 1.5rem;
+            gap: 1rem;
+          }
         }
       `}</style>
     </section>
